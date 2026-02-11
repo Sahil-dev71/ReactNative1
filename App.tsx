@@ -1,45 +1,31 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+import React from "react";
+import { 
+  SafeAreaView,
+  Text,
+  View,
+  TextInput,
+  StyleSheet
+} from "react-native";
+function App(){
+  const [text,onChangeText] = React.useState("Type Something...")
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+    <SafeAreaView>
+  <View>
+    <Text style={styles.darkMode}>Hellooo world!!!</Text>
+    <TextInput
+    onChangeText={onChangeText}
+    value={text}
+    keyboardType="numeric"
+    />
+  </View>
+</SafeAreaView>
+  )
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+const styles =StyleSheet.create({
+   darkMode:{
+        color: "#ffffff",
+        backgroundColor: "#000000"
+    },
+})
 
 export default App;
